@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposal Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B2430;
+    --paper: #EFEAE0;
+    --paper-raised: #F9F7F1;
+    --blueprint: #3B5B74;
+    --blueprint-dim: #7C93A3;
+    --stamp: #B23A2E;
+    --line: #D8D1C0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    padding: 2.5rem 3rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: 2.1rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: var(--blueprint-dim);
+    font-size: 0.95rem;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: calc(100vh - 110px);
+  }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+  }
+  section.panel {
+    padding: 2.5rem 3rem;
+  }
+  .left { border-right: 1px solid var(--line); }
+  label.field-label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+    margin-bottom: 0.5rem;
+  }
+  .upload-box {
+    border: 1.5px dashed var(--blueprint-dim);
+    border-radius: 2px;
+    padding: 1.75rem;
+    text-align: center;
+    cursor: pointer;
+    background: var(--paper-raised);
+    transition: border-color 0.15s ease;
+    margin-bottom: 2rem;
+  }
+  .upload-box:hover, .upload-box.dragover { border-color: var(--blueprint); }
+  .upload-box .filename {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin-top: 0.5rem;
+  }
+  .upload-box .hint { font-size: 0.85rem; color: var(--blueprint-dim); }
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper-raised);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    resize: vertical;
+    margin-bottom: 2rem;
+  }
+  textarea:focus, .upload-box:focus-visible {
+    outline: 2px solid var(--blueprint);
+    outline-offset: 2px;
+  }
+  button.generate {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--paper-raised);
+    border: none;
+    padding: 0.9rem 1.75rem;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  button.generate:disabled { background: var(--blueprint-dim); cursor: not-allowed; }
+  button.generate:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+
+  .right { background: var(--paper-raised); }
+  .status-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .status-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--blueprint-dim);
+  }
+  .status-list li.active { color: var(--ink); font-weight: 500; }
+  .status-list li.done { color: var(--ink); }
+  .status-list li .mark {
+    font-family: 'IBM Plex Mono', monospace;
+    width: 1.2rem;
+    color: var(--stamp);
+  }
+  .downloads { margin-top: 2rem; }
+  .downloads a {
+    display: inline-block;
+    margin-right: 1rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+  }
+  .downloads a:hover { background: var(--ink); color: var(--paper-raised); }
+  .error-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-left: 3px solid var(--stamp);
+    background: #FBEDEB;
+    font-size: 0.9rem;
+  }
+  .empty-state {
+    color: var(--blueprint-dim);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Proposal Generator</h1>
+    <p>Upload a company's proposal template, describe the project, get back a proposal filled in exactly to their standard.</p>
+  </header>
+  <main>
+    <section class="panel left">
+      <label class="field-label" for="template-upload">Template (.docx)</label>
+      <div class="upload-box" id="upload-box" tabindex="0" role="button" aria-label="Upload template docx">
+        <div>Drop a .docx here, or click to browse</div>
+        <div class="filename" id="filename-display"></div>
+        <div class="hint">Blank template or a real past proposal — either works.</div>
+      </div>
+      <input type="file" id="template-upload" accept=".docx" style="display:none" />
+
+      <label class="field-label" for="project-info">Property project details</label>
+      <textarea id="project-info" placeholder="Describe the project: location, unit mix, size, budget, timeline, anything the proposal should reflect."></textarea>
+
+      <button class="generate" id="generate-btn" disabled>Generate proposal</button>
+    </section>
+
+    <section class="panel right">
+      <label class="field-label">Status</label>
+      <ul class="status-list" id="status-list">
+        <li data-step="analyzing"><span class="mark"></span> Reading the template</li>
+        <li data-step="generating"><span class="mark"></span> Drafting the content</li>
+        <li data-step="rendering"><span class="mark"></span> Rendering the files</li>
+        <li data-step="complete"><span class="mark"></span> Ready</li>
+      </ul>
+      <div id="empty-state" class="empty-state">Nothing generated yet.</div>
+      <div class="downloads" id="downloads" style="display:none"></div>
+      <div class="error-box" id="error-box" style="display:none"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // ---- Config: fill these in for your Supabase project ----
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    // -----------------------------------------------------------
+
+    (function () {
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const uploadBox = document.getElementById('upload-box');
+      const fileInput = document.getElementById('template-upload');
+      const filenameDisplay = document.getElementById('filename-display');
+      const projectInfo = document.getElementById('project-info');
+      const generateBtn = document.getElementById('generate-btn');
+      const statusList = document.getElementById('status-list');
+      const emptyState = document.getElementById('empty-state');
+      const downloads = document.getElementById('downloads');
+      const errorBox = document.getElementById('error-box');
+
+      let selectedFile = null;
+
+      uploadBox.addEventListener('click', () => fileInput.click());
+      uploadBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') fileInput.click();
+      });
+      ['dragover', 'dragleave', 'drop'].forEach((evt) => {
+        uploadBox.addEventListener(evt, (e) => {
+          e.preventDefault();
+          uploadBox.classList.toggle('dragover', evt === 'dragover');
+        });
+      });
+      uploadBox.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) setFile(file);
+      });
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files[0]) setFile(fileInput.files[0]);
+      });
+
+      function setFile(file) {
+        if (!file.name.endsWith('.docx')) {
+          showError('Please upload a .docx file.');
+          return;
+        }
+        selectedFile = file;
+        filenameDisplay.textContent = file.name;
+        updateGenerateEnabled();
+      }
+
+      projectInfo.addEventListener('input', updateGenerateEnabled);
+      function updateGenerateEnabled() {
+        generateBtn.disabled = !(selectedFile && projectInfo.value.trim().length > 0);
+      }
+
+      function setStep(step) {
+        const steps = ['analyzing', 'generating', 'rendering', 'complete'];
+        const activeIdx = steps.indexOf(step);
+        statusList.querySelectorAll('li').forEach((li) => {
+          const idx = steps.indexOf(li.dataset.step);
+          li.classList.remove('active', 'done');
+          const mark = li.querySelector('.mark');
+          if (idx < activeIdx) { li.classList.add('done'); mark.textContent = '✓'; }
+          else if (idx === activeIdx) { li.classList.add('active'); mark.textContent = '›'; }
+          else { mark.textContent = ''; }
+        });
+      }
+
+      function showError(message) {
+        errorBox.style.display = 'block';
+        errorBox.textContent = message;
+      }
+      function clearError() {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+      }
+
+      generateBtn.addEventListener('click', async () => {
+        clearError();
+        downloads.style.display = 'none';
+        emptyState.style.display = 'none';
+        generateBtn.disabled = true;
+
+        try {
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) throw new Error('You must be signed in.');
+
+          setStep('analyzing');
+
+          // 1. Upload the template file to storage.
+          const templateId = crypto.randomUUID();
+          const storagePath = `${user.id}/${templateId}.docx`;
+          const { error: uploadErr } = await supabase.storage
+            .from('templates')
+            .upload(storagePath, selectedFile, {
+              contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            });
+          if (uploadErr) throw uploadErr;
+
+          const { data: templateRow, error: templateInsertErr } = await supabase
+            .from('templates')
+            .insert({ id: templateId, user_id: user.id, original_filename: selectedFile.name, storage_path: storagePath })
+            .select()
+            .single();
+          if (templateInsertErr) throw templateInsertErr;
+
+          // 2. Analyze the template (Claude tags fixed vs variable content).
+          const { data: analyzeData, error: analyzeErr } = await supabase.functions.invoke('analyze-template', {
+            body: { template_id: templateRow.id },
+          });
+          if (analyzeErr) throw analyzeErr;
+
+          // 3. Create the project.
+          const { data: projectRow, error: projectErr } = await supabase
+            .from('projects')
+            .insert({ user_id: user.id, template_id: templateRow.id, project_info_text: projectInfo.value.trim() })
+            .select()
+            .single();
+          if (projectErr) throw projectErr;
+
+          // 4. Generate content, apply it, render docx + pdf.
+          setStep('generating');
+          const { data: genData, error: genErr } = await supabase.functions.invoke('generate-proposal', {
+            body: { project_id: projectRow.id },
+          });
+          if (genErr) throw genErr;
+
+          setStep('rendering');
+
+          const { docxPath, pdfPath } = genData;
+          setStep('complete');
+          showDownloads(docxPath, pdfPath);
+        } catch (err) {
+          console.error(err);
+          showError(err.message || String(err));
+        } finally {
+          generateBtn.disabled = false;
+        }
+      });
+
+      async function showDownloads(docxPath, pdfPath) {
+        downloads.innerHTML = '';
+        downloads.style.display = 'block';
+
+        if (docxPath) {
+          const { data } = await supabase.storage.from('proposals').createSignedUrl(docxPath, 3600);
+          if (data) {
+            const a = document.createElement('a');
+            a.href = data.signedUrl;
+            a.textContent = 'Download .docx';
+            downloads.appendChild(a);
+          }
+        }
+        if (pdfPath) {
+          const { data } = await supabase.storage.from('proposals').createSignedUrl(pdfPath, 3600);
+          if (data) {
+            const a = document.createElement('a');
+            a.href = data.signedUrl;
+            a.textContent = 'Download .pdf';
+            downloads.appendChild(a);
+          }
+        }
+        if (!docxPath && !pdfPath) {
+          downloads.innerHTML = '<span class="empty-state">Nothing was produced — check the error log.</span>';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
