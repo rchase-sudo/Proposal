@@ -196,8 +196,19 @@
 
         try {
           if (mode === 'signin') {
-            const { error } = await supabase.auth.signInWithPassword({ email, password });
+            const { data: signInData, error } = await supabase.auth.signInWithPassword({ email, password });
             if (error) throw error;
+
+            const { data: profile } = await supabase
+              .from('profiles')
+              .select('is_paid')
+              .eq('id', signInData.user.id)
+              .single();
+
+            if (!profile?.is_paid) {
+              window.location.href = 'https://rchase-sudo.github.io/Upgrade/';
+              return;
+            }
             window.location.href = 'index.html';
           } else {
             const { error } = await supabase.auth.signUp({ email, password });
