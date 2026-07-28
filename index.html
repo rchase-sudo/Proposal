@@ -28,6 +28,33 @@
     padding: 2.5rem 3rem 1.5rem;
     border-bottom: 1px solid var(--line);
   }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .account-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--blueprint-dim);
+    white-space: nowrap;
+    padding-top: 0.3rem;
+  }
+  .account-bar button {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink);
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+  }
+  .account-bar button:hover { border-color: var(--ink); }
   header h1 {
     font-family: 'Newsreader', serif;
     font-weight: 600;
@@ -159,8 +186,16 @@
 </head>
 <body>
   <header>
-    <h1>Proposal Generator</h1>
-    <p>Upload a company's proposal template, describe the project, get back a proposal filled in exactly to their standard.</p>
+    <div class="header-row">
+      <div>
+        <h1>Proposal Generator</h1>
+        <p>Upload a company's proposal template, describe the project, get back a proposal filled in exactly to their standard.</p>
+      </div>
+      <div class="account-bar" id="account-bar" style="display:none">
+        <span id="account-email"></span>
+        <button id="sign-out-btn">Sign out</button>
+      </div>
+    </div>
   </header>
   <main>
     <section class="panel left">
@@ -200,8 +235,26 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1tYXF3ZW1xYnh3bmdxeHRuc3VnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3NDY1MjgsImV4cCI6MjA5ODMyMjUyOH0.UrC1-5gGNODzu1PHU1QEqZAfzYhDbpQDlK3ruaIUDj0';
     // -----------------------------------------------------------
 
-    (function () {
+    (async function () {
       const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // ---- Auth guard: no session -> back to login.html ----
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        window.location.href = 'login.html';
+        return;
+      }
+      supabase.auth.onAuthStateChange((_event, newSession) => {
+        if (!newSession) window.location.href = 'login.html';
+      });
+
+      document.getElementById('account-bar').style.display = 'flex';
+      document.getElementById('account-email').textContent = session.user.email;
+      document.getElementById('sign-out-btn').addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        window.location.href = 'login.html';
+      });
+      // --------------------------------------------------------
 
       const uploadBox = document.getElementById('upload-box');
       const fileInput = document.getElementById('template-upload');
