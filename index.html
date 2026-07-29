@@ -71,7 +71,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0;
-    min-height: calc(100vh - 110px);
   }
   @media (max-width: 860px) {
     main { grid-template-columns: 1fr; }
@@ -182,6 +181,230 @@
     font-size: 0.95rem;
     font-style: italic;
   }
+
+  /* ---- Library: folders + history ---- */
+  .library {
+    padding: 2.5rem 3rem 3.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .library-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.75rem;
+  }
+  .library-head h2 {
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .library-head .refresh-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--blueprint-dim);
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+  }
+  .library-head .refresh-btn:hover { border-color: var(--blueprint); color: var(--ink); }
+
+  .library-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .library-layout { grid-template-columns: 1fr; }
+  }
+
+  .folder-sidebar { position: sticky; top: 1.5rem; }
+  .folder-list { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .folder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--blueprint-dim);
+  }
+  .folder-item:hover { color: var(--ink); }
+  .folder-item.active { background: var(--paper-raised); color: var(--ink); }
+  .folder-item.drag-over { outline: 1.5px dashed var(--blueprint); outline-offset: -2px; }
+  .folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .folder-actions { display: none; gap: 0.35rem; flex-shrink: 0; }
+  .folder-item:hover .folder-actions { display: flex; }
+  .icon-btn {
+    background: none; border: none; color: var(--blueprint-dim);
+    cursor: pointer; font-size: 0.8rem; padding: 0 0.15rem; line-height: 1;
+  }
+  .icon-btn:hover { color: var(--ink); }
+  .folder-item.renaming { padding: 0.3rem 0.4rem; }
+  .folder-rename-input {
+    width: 100%; background: var(--paper); border: 1px solid var(--blueprint);
+    color: var(--ink); padding: 0.4rem 0.5rem; border-radius: 2px; font-size: 0.85rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .new-folder-form { display: flex; gap: 0.4rem; }
+  .new-folder-form input {
+    flex: 1; min-width: 0; background: var(--paper); border: 1px solid var(--line);
+    color: var(--ink); font-size: 0.8rem; padding: 0.45rem 0.55rem; border-radius: 2px;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .new-folder-form input:focus { outline: 1px solid var(--blueprint); }
+  .new-folder-btn {
+    background: none; border: 1px solid var(--line); color: var(--ink);
+    border-radius: 2px; cursor: pointer; padding: 0.3rem 0.7rem; font-size: 0.95rem;
+  }
+  .new-folder-btn:hover { border-color: var(--blueprint); }
+
+  .history-section .panel-label { margin-bottom: 1rem; }
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .history-card {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--paper);
+    padding: 1rem 1rem 0.9rem;
+    cursor: pointer;
+  }
+  .history-card:hover { border-color: var(--blueprint-dim); }
+  .history-card.dragging { opacity: 0.35; }
+  .history-card .card-title {
+    font-size: 0.92rem;
+    color: var(--ink);
+    margin: 0 1.6rem 0.4rem 0;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .history-card .card-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--blueprint-dim);
+    margin-bottom: 0.6rem;
+  }
+  .pill {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+  }
+  .pill.complete { color: var(--blueprint); border: 1px solid var(--blueprint); }
+  .pill.failed { color: var(--stamp); border: 1px solid var(--stamp); }
+  .pill.pending { color: var(--blueprint-dim); border: 1px solid var(--blueprint-dim); }
+
+  .kebab-btn {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.35rem;
+    background: none;
+    border: none;
+    color: var(--blueprint-dim);
+    cursor: pointer;
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0.2rem 0.45rem;
+    border-radius: 2px;
+  }
+  .kebab-btn:hover { color: var(--ink); background: var(--paper-raised); }
+
+  .card-menu {
+    position: absolute;
+    top: 2.1rem;
+    right: 0.35rem;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    min-width: 175px;
+    z-index: 5;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+  .card-menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--ink);
+    font-size: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .card-menu-item:hover { background: var(--paper); }
+  .card-menu-item.danger { color: var(--stamp); }
+  .card-menu-item.current { color: var(--blueprint); }
+  .card-menu-divider { border-top: 1px solid var(--line); margin: 0.15rem 0; }
+  .card-submenu { border-top: 1px solid var(--line); max-height: 220px; overflow-y: auto; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 2rem;
+  }
+  .modal-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 1.75rem;
+  }
+  .modal-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.7rem;
+    font-size: 1.4rem;
+    background: none;
+    border: none;
+    color: var(--blueprint-dim);
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-card h3 {
+    font-family: 'Newsreader', serif;
+    font-size: 1.3rem;
+    margin: 0 1.8rem 0.35rem 0;
+  }
+  .modal-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--blueprint-dim);
+    margin-bottom: 1rem;
+  }
+  .modal-body-text {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink);
+    white-space: pre-wrap;
+    margin-bottom: 1.25rem;
+  }
 </style>
 </head>
 <body>
@@ -227,6 +450,16 @@
     </section>
   </main>
 
+  <section class="library">
+    <div class="library-head">
+      <h2>Past proposals</h2>
+      <button class="refresh-btn" data-action="refresh-history">Refresh</button>
+    </div>
+    <div class="library-layout" id="library-root"></div>
+  </section>
+
+  <div id="modal-root"></div>
+
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -260,8 +493,10 @@
       }
       // -----------------------------------------------------
 
+      const user = session.user;
+
       document.getElementById('account-bar').style.display = 'flex';
-      document.getElementById('account-email').textContent = session.user.email;
+      document.getElementById('account-email').textContent = user.email;
       document.getElementById('sign-out-btn').addEventListener('click', async () => {
         await supabase.auth.signOut();
         window.location.href = 'login.html';
@@ -341,15 +576,17 @@
         emptyState.style.display = 'none';
         generateBtn.disabled = true;
 
+        let projectRow = null;
+
         try {
-          const { data: { user } } = await supabase.auth.getUser();
-          if (!user) throw new Error('You must be signed in.');
+          const { data: { user: freshUser } } = await supabase.auth.getUser();
+          if (!freshUser) throw new Error('You must be signed in.');
 
           setStep('analyzing');
 
           // 1. Upload the template file to storage.
           const templateId = crypto.randomUUID();
-          const storagePath = `${user.id}/${templateId}.docx`;
+          const storagePath = `${freshUser.id}/${templateId}.docx`;
           const { error: uploadErr } = await supabase.storage
             .from('templates')
             .upload(storagePath, selectedFile, {
@@ -359,7 +596,7 @@
 
           const { data: templateRow, error: templateInsertErr } = await supabase
             .from('templates')
-            .insert({ id: templateId, user_id: user.id, original_filename: selectedFile.name, storage_path: storagePath })
+            .insert({ id: templateId, user_id: freshUser.id, original_filename: selectedFile.name, storage_path: storagePath })
             .select()
             .single();
           if (templateInsertErr) throw templateInsertErr;
@@ -370,13 +607,16 @@
           });
           if (analyzeErr) throw analyzeErr;
 
-          // 3. Create the project.
-          const { data: projectRow, error: projectErr } = await supabase
+          // 3. Create the project. Lands in "All proposals" (folder_id null)
+          // until the user files it into a folder from the library below.
+          const { data: newProjectRow, error: projectErr } = await supabase
             .from('projects')
-            .insert({ user_id: user.id, template_id: templateRow.id, project_info_text: projectInfo.value.trim() })
+            .insert({ user_id: freshUser.id, template_id: templateRow.id, project_info_text: projectInfo.value.trim(), status: 'pending' })
             .select()
             .single();
           if (projectErr) throw projectErr;
+          projectRow = newProjectRow;
+          refreshHistory();
 
           // 4. Generate content, apply it, render docx + pdf.
           setStep('generating');
@@ -388,11 +628,27 @@
           setStep('rendering');
 
           const { docxPath, pdfPath } = genData;
+
+          // Persist the result onto the project row so it shows up correctly
+          // in the history library, regardless of what generate-proposal itself writes.
+          await supabase
+            .from('projects')
+            .update({ status: 'completed', docx_path: docxPath || null, pdf_path: pdfPath || null })
+            .eq('id', projectRow.id);
+
           setStep('complete');
           showDownloads(docxPath, pdfPath);
+          refreshHistory();
         } catch (err) {
           console.error(err);
           showError(err.message || String(err));
+          if (projectRow) {
+            await supabase
+              .from('projects')
+              .update({ status: 'failed', error_message: err.message || String(err) })
+              .eq('id', projectRow.id);
+            refreshHistory();
+          }
         } finally {
           generateBtn.disabled = false;
         }
@@ -424,6 +680,519 @@
           downloads.innerHTML = '<span class="empty-state">Nothing was produced — check the error log.</span>';
         }
       }
+
+      // =================================================================
+      // Library: folders + history + 3-dot card menu
+      // =================================================================
+
+      const libraryRoot = document.getElementById('library-root');
+      const modalRoot = document.getElementById('modal-root');
+
+      const libState = {
+        folders: [],
+        foldersLoading: true,
+        currentFolderId: null,   // null = "All proposals"
+        renamingFolderId: null,
+        renameFolderDraft: '',
+        newFolderDraft: '',
+
+        history: [],
+        historyLoading: true,
+
+        openMenuId: null,
+        moveSubmenuOpen: false,
+        modalItem: null,
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[c]));
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
+          ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      }
+
+      function slugify(str) {
+        return (str || 'proposal')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'proposal';
+      }
+
+      function cardTitle(item) {
+        const text = (item.project_info_text || '').trim();
+        if (!text) return 'Untitled proposal';
+        return text.length > 80 ? text.slice(0, 80) + '…' : text;
+      }
+
+      async function downloadFromUrl(url, filename) {
+        const resp = await fetch(url);
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      }
+
+      async function signedUrlFor(bucket, path) {
+        if (!path) return null;
+        const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 3600);
+        if (error) {
+          console.error(`Signed URL failed for ${bucket}/${path}:`, error.message);
+          return null;
+        }
+        return data?.signedUrl || null;
+      }
+
+      // ---- Data loading ----
+
+      async function loadFolders() {
+        const { data, error } = await supabase
+          .from('folders')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          console.error('Failed to load folders:', error);
+          libState.foldersLoading = false;
+          renderLibrary();
+          return;
+        }
+        libState.folders = data || [];
+        libState.foldersLoading = false;
+        renderLibrary();
+      }
+
+      async function refreshHistory() {
+        const { data, error } = await supabase
+          .from('projects')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(48);
+
+        if (error) {
+          console.error('Failed to load history:', error);
+          libState.historyLoading = false;
+          renderLibrary();
+          return;
+        }
+        libState.history = data || [];
+        libState.historyLoading = false;
+        renderLibrary();
+      }
+
+      // ---- Render ----
+
+      function renderLibrary() {
+        libraryRoot.innerHTML = renderFolderSidebar() + renderHistorySection();
+        attachLibraryListeners();
+        renderModal();
+      }
+
+      function renderFolderSidebar() {
+        const items = libState.folders.map(renderFolderItem).join('');
+        return `
+          <aside class="folder-sidebar">
+            <div class="folder-list">
+              <div class="folder-item ${libState.currentFolderId === null ? 'active' : ''}"
+                   data-action="select-folder" data-folder-id=""
+                   data-role="folder-drop" data-drop-target="root">
+                <span class="folder-name">All proposals</span>
+              </div>
+              ${items}
+            </div>
+            <form id="new-folder-form" class="new-folder-form">
+              <input id="new-folder-input" placeholder="New folder name" autocomplete="off"
+                value="${escapeHtml(libState.newFolderDraft)}" />
+              <button type="submit" class="new-folder-btn" title="Add folder">+</button>
+            </form>
+          </aside>`;
+      }
+
+      function renderFolderItem(folder) {
+        const isActive = libState.currentFolderId === folder.id;
+
+        if (libState.renamingFolderId === folder.id) {
+          return `
+            <div class="folder-item renaming" data-role="folder-drop" data-drop-target="${folder.id}">
+              <input class="folder-rename-input" data-folder-id="${folder.id}"
+                value="${escapeHtml(libState.renameFolderDraft)}" />
+            </div>`;
+        }
+
+        return `
+          <div class="folder-item ${isActive ? 'active' : ''}"
+               data-action="select-folder" data-folder-id="${folder.id}"
+               data-role="folder-drop" data-drop-target="${folder.id}">
+            <span class="folder-name">${escapeHtml(folder.name)}</span>
+            <span class="folder-actions">
+              <button class="icon-btn" data-action="rename-folder" data-folder-id="${folder.id}" title="Rename">✎</button>
+              <button class="icon-btn" data-action="delete-folder" data-folder-id="${folder.id}" title="Delete">🗑</button>
+            </span>
+          </div>`;
+      }
+
+      function renderHistorySection() {
+        const filtered = libState.currentFolderId === null
+          ? libState.history
+          : libState.history.filter((h) => h.folder_id === libState.currentFolderId);
+
+        let body;
+        if (libState.historyLoading) {
+          body = `<div class="empty-state">Loading…</div>`;
+        } else if (filtered.length === 0) {
+          body = `<div class="empty-state">${
+            libState.currentFolderId === null
+              ? 'No proposals yet — generate your first one above.'
+              : 'Nothing in this folder yet — drag a proposal here, or use its ⋯ menu.'
+          }</div>`;
+        } else {
+          body = `<div class="history-grid">${filtered.map(renderHistoryCard).join('')}</div>`;
+        }
+
+        return `<div class="history-section">${body}</div>`;
+      }
+
+      function statusPillClass(status) {
+        if (status === 'completed') return 'complete';
+        if (status === 'failed') return 'failed';
+        return 'pending';
+      }
+
+      function statusLabel(status) {
+        return {
+          pending: 'In progress',
+          completed: 'Complete',
+          failed: 'Failed',
+        }[status] || status;
+      }
+
+      function renderHistoryCard(item) {
+        const menuOpen = libState.openMenuId === item.id;
+        return `
+          <div class="history-card" draggable="true" data-action-drag="project" data-project-id="${item.id}"
+               data-action="open-history" data-id="${item.id}">
+            <button class="kebab-btn" data-action="toggle-card-menu" data-id="${item.id}" title="More options">⋯</button>
+            <div class="card-title">${escapeHtml(cardTitle(item))}</div>
+            <div class="card-date">${formatDate(item.created_at)}</div>
+            <span class="pill ${statusPillClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span>
+            ${menuOpen ? renderCardMenu(item) : ''}
+          </div>`;
+      }
+
+      function renderCardMenu(item) {
+        const canDownload = item.status === 'completed' && (item.docx_path || item.pdf_path);
+        return `
+          <div class="card-menu" data-role="card-menu">
+            ${canDownload ? `<button class="card-menu-item" data-action="menu-download" data-id="${item.id}">Download</button>` : ''}
+            <button class="card-menu-item" data-action="menu-move-toggle" data-id="${item.id}">Move to folder ▸</button>
+            ${libState.moveSubmenuOpen ? renderMoveSubmenu(item) : ''}
+            <div class="card-menu-divider"></div>
+            <button class="card-menu-item danger" data-action="menu-delete" data-id="${item.id}">Delete</button>
+          </div>`;
+      }
+
+      function renderMoveSubmenu(item) {
+        const noFolderRow = `
+          <button class="card-menu-item ${!item.folder_id ? 'current' : ''}"
+            data-action="move-to-folder" data-id="${item.id}" data-folder-id="">No folder</button>`;
+        const folderRows = libState.folders.map((f) => `
+          <button class="card-menu-item ${item.folder_id === f.id ? 'current' : ''}"
+            data-action="move-to-folder" data-id="${item.id}" data-folder-id="${f.id}">${escapeHtml(f.name)}</button>`
+        ).join('');
+        return `<div class="card-submenu">${noFolderRow}${folderRows}</div>`;
+      }
+
+      function renderModal() {
+        const item = libState.modalItem;
+        if (!item) { modalRoot.innerHTML = ''; return; }
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop" data-action="close-modal">
+            <div class="modal-card" data-role="modal-card">
+              <button class="modal-close" data-action="close-modal">&times;</button>
+              <h3>${escapeHtml(cardTitle(item))}</h3>
+              <div class="modal-date">${formatDate(item.created_at)} · <span class="pill ${statusPillClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span></div>
+              <div class="modal-body-text">${escapeHtml(item.project_info_text || '')}</div>
+              ${item.status === 'failed' && item.error_message
+                ? `<div class="error-box" style="display:block;">${escapeHtml(item.error_message)}</div>` : ''}
+              ${item.status === 'completed' && (item.docx_path || item.pdf_path)
+                ? `<div class="downloads" style="display:block; margin-top:0;">
+                     ${item.docx_path ? `<button class="btn" style="all:unset; cursor:pointer;" data-action="modal-download" data-kind="docx"></button>` : ''}
+                   </div>
+                   <div class="downloads" style="display:block; margin-top:0;">
+                     ${item.docx_path ? `<a href="#" data-action="modal-download" data-kind="docx">Download .docx</a>` : ''}
+                     ${item.pdf_path ? `<a href="#" data-action="modal-download" data-kind="pdf">Download .pdf</a>` : ''}
+                   </div>`
+                : ''}
+            </div>
+          </div>`;
+
+        const modalCard = modalRoot.querySelector('[data-role="modal-card"]');
+        if (modalCard) modalCard.addEventListener('click', (e) => e.stopPropagation());
+
+        modalRoot.querySelectorAll('[data-action="close-modal"]').forEach((el) => {
+          el.addEventListener('click', () => { libState.modalItem = null; renderModal(); });
+        });
+        modalRoot.querySelectorAll('[data-action="modal-download"]').forEach((el) => {
+          el.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const kind = el.dataset.kind;
+            const path = kind === 'docx' ? item.docx_path : item.pdf_path;
+            const bucket = 'proposals';
+            const url = await signedUrlFor(bucket, path);
+            if (url) downloadFromUrl(url, `${slugify(cardTitle(item))}.${kind}`);
+          });
+        });
+      }
+
+      // ---- Listeners ----
+
+      function attachLibraryListeners() {
+        libraryRoot.querySelectorAll('[data-action]').forEach((el) => {
+          el.addEventListener('click', onLibraryAction);
+        });
+
+        const newFolderForm = libraryRoot.querySelector('#new-folder-form');
+        if (newFolderForm) newFolderForm.addEventListener('submit', onNewFolderSubmit);
+
+        const newFolderInput = libraryRoot.querySelector('#new-folder-input');
+        if (newFolderInput) {
+          newFolderInput.addEventListener('input', () => {
+            libState.newFolderDraft = newFolderInput.value;
+          });
+        }
+
+        const renameInput = libraryRoot.querySelector('.folder-rename-input');
+        if (renameInput) {
+          renameInput.focus();
+          renameInput.select();
+          renameInput.addEventListener('input', () => {
+            libState.renameFolderDraft = renameInput.value;
+          });
+          renameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); commitFolderRename(); }
+            else if (e.key === 'Escape') { libState.renamingFolderId = null; renderLibrary(); }
+          });
+          renameInput.addEventListener('blur', () => commitFolderRename());
+        }
+
+        // Drag-and-drop: cards -> folders. dragover/dragleave toggle a class
+        // directly on the DOM node (not through render) so a mid-drag re-render
+        // never replaces the node being dragged and cancels the drag session.
+        libraryRoot.querySelectorAll('[data-action-drag="project"]').forEach((el) => {
+          el.addEventListener('dragstart', (e) => {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', el.dataset.projectId);
+            el.classList.add('dragging');
+          });
+          el.addEventListener('dragend', () => el.classList.remove('dragging'));
+        });
+
+        libraryRoot.querySelectorAll('[data-role="folder-drop"]').forEach((el) => {
+          el.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            el.classList.add('drag-over');
+          });
+          el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+          el.addEventListener('drop', (e) => {
+            e.preventDefault();
+            el.classList.remove('drag-over');
+            const projectId = e.dataTransfer.getData('text/plain');
+            if (!projectId) return;
+            const dropTarget = el.dataset.dropTarget;
+            const folderId = dropTarget === 'root' ? null : dropTarget;
+            moveProjectToFolder(projectId, folderId);
+          });
+        });
+      }
+
+      // Close any open card menu when clicking outside it.
+      document.addEventListener('click', (e) => {
+        if (libState.openMenuId === null) return;
+        const withinMenu = e.target.closest('.card-menu, .kebab-btn');
+        if (!withinMenu) {
+          libState.openMenuId = null;
+          libState.moveSubmenuOpen = false;
+          renderLibrary();
+        }
+      });
+
+      function onLibraryAction(e) {
+        const action = e.currentTarget.dataset.action;
+        const handlers = {
+          'refresh-history': refreshHistory,
+
+          'select-folder': () => {
+            const id = e.currentTarget.dataset.folderId;
+            libState.currentFolderId = id ? id : null;
+            libState.openMenuId = null;
+            renderLibrary();
+          },
+          'rename-folder': () => {
+            const id = e.currentTarget.dataset.folderId;
+            const folder = libState.folders.find((f) => f.id === id);
+            if (!folder) return;
+            libState.renamingFolderId = id;
+            libState.renameFolderDraft = folder.name;
+            renderLibrary();
+          },
+          'delete-folder': () => {
+            const id = e.currentTarget.dataset.folderId;
+            const folder = libState.folders.find((f) => f.id === id);
+            if (!folder) return;
+            if (!confirm(`Delete folder "${folder.name}"? Proposals inside it will move to "All proposals" — they will NOT be deleted.`)) return;
+            deleteFolder(id);
+          },
+
+          'open-history': () => {
+            const id = e.currentTarget.dataset.id;
+            const item = libState.history.find((h) => h.id === id);
+            if (item) { libState.modalItem = item; renderModal(); }
+          },
+
+          'toggle-card-menu': (ev) => {
+            e.stopPropagation?.();
+            const id = e.currentTarget.dataset.id;
+            libState.openMenuId = libState.openMenuId === id ? null : id;
+            libState.moveSubmenuOpen = false;
+            renderLibrary();
+          },
+          'menu-download': async () => {
+            const id = e.currentTarget.dataset.id;
+            const item = libState.history.find((h) => h.id === id);
+            libState.openMenuId = null;
+            libState.moveSubmenuOpen = false;
+            renderLibrary();
+            if (!item) return;
+            const path = item.docx_path || item.pdf_path;
+            const kind = item.docx_path ? 'docx' : 'pdf';
+            const url = await signedUrlFor('proposals', path);
+            if (url) downloadFromUrl(url, `${slugify(cardTitle(item))}.${kind}`);
+          },
+          'menu-move-toggle': () => {
+            libState.moveSubmenuOpen = !libState.moveSubmenuOpen;
+            renderLibrary();
+          },
+          'move-to-folder': () => {
+            const id = e.currentTarget.dataset.id;
+            const folderId = e.currentTarget.dataset.folderId || null;
+            libState.openMenuId = null;
+            libState.moveSubmenuOpen = false;
+            moveProjectToFolder(id, folderId);
+          },
+          'menu-delete': () => {
+            const id = e.currentTarget.dataset.id;
+            libState.openMenuId = null;
+            libState.moveSubmenuOpen = false;
+            renderLibrary();
+            if (!confirm("Delete this proposal? This can't be undone.")) return;
+            deleteProject(id);
+          },
+        };
+        // toggle-card-menu click shouldn't also trigger the card's own
+        // open-history handler (kebab button sits inside the card).
+        if (action === 'toggle-card-menu') e.stopPropagation();
+        if (handlers[action]) handlers[action](e);
+      }
+
+      async function onNewFolderSubmit(e) {
+        e.preventDefault();
+        const name = libState.newFolderDraft.trim();
+        if (!name) return;
+        await createFolder(name);
+      }
+
+      // ---- Folder mutations ----
+
+      async function createFolder(name) {
+        const { data, error } = await supabase
+          .from('folders')
+          .insert({ user_id: user.id, name })
+          .select()
+          .single();
+        if (error) { showError(`Could not create folder: ${error.message}`); return; }
+        libState.folders = [...libState.folders, data];
+        libState.newFolderDraft = '';
+        renderLibrary();
+      }
+
+      async function commitFolderRename() {
+        const id = libState.renamingFolderId;
+        if (!id) return;
+        const name = libState.renameFolderDraft.trim();
+        libState.renamingFolderId = null;
+        if (!name) { renderLibrary(); return; }
+        const { data, error } = await supabase
+          .from('folders')
+          .update({ name })
+          .eq('id', id)
+          .select()
+          .single();
+        if (error) { showError(`Could not rename folder: ${error.message}`); return; }
+        libState.folders = libState.folders.map((f) => (f.id === id ? data : f));
+        renderLibrary();
+      }
+
+      async function deleteFolder(id) {
+        const { error } = await supabase.from('folders').delete().eq('id', id);
+        if (error) { showError(`Could not delete folder: ${error.message}`); return; }
+        libState.folders = libState.folders.filter((f) => f.id !== id);
+        // ON DELETE SET NULL already cleared folder_id server-side; mirror locally.
+        libState.history = libState.history.map((h) => (h.folder_id === id ? { ...h, folder_id: null } : h));
+        if (libState.currentFolderId === id) libState.currentFolderId = null;
+        renderLibrary();
+      }
+
+      // ---- Project (history card) mutations ----
+
+      async function moveProjectToFolder(projectId, folderId) {
+        const { error } = await supabase
+          .from('projects')
+          .update({ folder_id: folderId })
+          .eq('id', projectId);
+        if (error) { showError(`Could not move proposal: ${error.message}`); return; }
+        libState.history = libState.history.map((h) =>
+          h.id === projectId ? { ...h, folder_id: folderId } : h
+        );
+        renderLibrary();
+      }
+
+      async function deleteProject(id) {
+        const item = libState.history.find((h) => h.id === id);
+
+        // Best-effort cleanup of storage objects -- don't block the DB delete on these.
+        if (item?.docx_path) {
+          try { await supabase.storage.from('proposals').remove([item.docx_path]); }
+          catch (e) { console.warn('Failed to remove docx (non-fatal):', e); }
+        }
+        if (item?.pdf_path) {
+          try { await supabase.storage.from('proposals').remove([item.pdf_path]); }
+          catch (e) { console.warn('Failed to remove pdf (non-fatal):', e); }
+        }
+
+        const { error } = await supabase.from('projects').delete().eq('id', id);
+        if (error) { showError(`Could not delete proposal: ${error.message}`); return; }
+
+        libState.history = libState.history.filter((h) => h.id !== id);
+        if (libState.modalItem?.id === id) libState.modalItem = null;
+        renderLibrary();
+      }
+
+      // ---- Boot the library ----
+      refreshHistory();
+      loadFolders();
     })();
   </script>
 </body>
