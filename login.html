@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sign in — Proposal Generator</title>
+<title>Sign in — Scoped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1B2430;
-    --paper: #EFEAE0;
-    --paper-raised: #F9F7F1;
-    --blueprint: #3B5B74;
-    --blueprint-dim: #7C93A3;
-    --stamp: #B23A2E;
-    --line: #D8D1C0;
+    --ink: #E9EFEC;
+    --paper: #0D1210;
+    --paper-raised: #161C19;
+    --blueprint: #34D399;
+    --blueprint-dim: #6B8079;
+    --stamp: #E5484D;
+    --line: #2A332E;
   }
   * { box-sizing: border-box; }
   body {
@@ -62,7 +62,7 @@
     padding: 0.7rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 2px;
-    background: #fff;
+    background: var(--paper);
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 0.95rem;
     color: var(--ink);
@@ -75,14 +75,14 @@
     font-size: 0.85rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    background: var(--ink);
-    color: var(--paper-raised);
+    background: var(--blueprint);
+    color: #0D1210;
     border: none;
     padding: 0.85rem;
     border-radius: 2px;
     cursor: pointer;
   }
-  button.submit:disabled { background: var(--blueprint-dim); cursor: not-allowed; }
+  button.submit:disabled { background: var(--blueprint-dim); color: var(--paper); cursor: not-allowed; }
   button.submit:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
   .toggle-row {
     margin-top: 1.25rem;
@@ -103,14 +103,14 @@
     margin-top: 1.25rem;
     padding: 0.85rem;
     border-left: 3px solid var(--stamp);
-    background: #FBEDEB;
+    background: #2A1416;
     font-size: 0.85rem;
   }
   .info-box {
     margin-top: 1.25rem;
     padding: 0.85rem;
     border-left: 3px solid var(--blueprint);
-    background: #EBF0F3;
+    background: #12211C;
     font-size: 0.85rem;
   }
 </style>
@@ -118,7 +118,7 @@
 <body>
   <div class="card">
     <h1 id="heading">Sign in</h1>
-    <p class="sub" id="subheading">Use your Proposal Generator / Drafted account.</p>
+    <p class="sub" id="subheading">Use your Scoped / Drafted account.</p>
 
     <form id="auth-form">
       <label class="field-label" for="email">Email</label>
@@ -173,13 +173,13 @@
         clearMessages();
         if (mode === 'signup') {
           heading.textContent = 'Create an account';
-          subheading.textContent = 'One account works for both Proposal Generator and Drafted.';
+          subheading.textContent = 'One account works for both Scoped and Drafted.';
           submitBtn.textContent = 'Sign up';
           toggleText.textContent = 'Already have an account?';
           toggleBtn.textContent = 'Sign in';
         } else {
           heading.textContent = 'Sign in';
-          subheading.textContent = 'Use your Proposal Generator / Drafted account.';
+          subheading.textContent = 'Use your Scoped / Drafted account.';
           submitBtn.textContent = 'Sign in';
           toggleText.textContent = 'Need an account?';
           toggleBtn.textContent = 'Sign up';
