@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Proposal Generator</title>
+<title>Scoped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1B2430;
-    --paper: #EFEAE0;
-    --paper-raised: #F9F7F1;
-    --blueprint: #3B5B74;
-    --blueprint-dim: #7C93A3;
-    --stamp: #B23A2E;
-    --line: #D8D1C0;
+    --ink: #E9EFEC;
+    --paper: #0D1210;
+    --paper-raised: #161C19;
+    --blueprint: #34D399;
+    --blueprint-dim: #6B8079;
+    --stamp: #E5484D;
+    --line: #2A332E;
   }
   * { box-sizing: border-box; }
   body {
@@ -54,7 +54,7 @@
     padding: 0.4rem 0.8rem;
     cursor: pointer;
   }
-  .account-bar button:hover { border-color: var(--ink); }
+  .account-bar button:hover { border-color: var(--blueprint); }
   header h1 {
     font-family: 'Newsreader', serif;
     font-weight: 600;
@@ -129,14 +129,14 @@
     font-size: 0.85rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    background: var(--ink);
-    color: var(--paper-raised);
+    background: var(--blueprint);
+    color: #0D1210;
     border: none;
     padding: 0.9rem 1.75rem;
     border-radius: 2px;
     cursor: pointer;
   }
-  button.generate:disabled { background: var(--blueprint-dim); cursor: not-allowed; }
+  button.generate:disabled { background: var(--blueprint-dim); color: var(--paper); cursor: not-allowed; }
   button.generate:focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
 
   .right { background: var(--paper-raised); }
@@ -155,7 +155,7 @@
   .status-list li .mark {
     font-family: 'IBM Plex Mono', monospace;
     width: 1.2rem;
-    color: var(--stamp);
+    color: var(--blueprint);
   }
   .downloads { margin-top: 2rem; }
   .downloads a {
@@ -169,12 +169,12 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.85rem;
   }
-  .downloads a:hover { background: var(--ink); color: var(--paper-raised); }
+  .downloads a:hover { background: var(--ink); color: var(--paper); }
   .error-box {
     margin-top: 1.5rem;
     padding: 1rem;
     border-left: 3px solid var(--stamp);
-    background: #FBEDEB;
+    background: #2A1416;
     font-size: 0.9rem;
   }
   .empty-state {
@@ -188,7 +188,7 @@
   <header>
     <div class="header-row">
       <div>
-        <h1>Proposal Generator</h1>
+        <h1>Scoped</h1>
         <p>Upload a company's proposal template, describe the project, get back a proposal filled in exactly to their standard.</p>
       </div>
       <div class="account-bar" id="account-bar" style="display:none">
